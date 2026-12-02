@@ -1,7 +1,8 @@
 # beomap lab
 
-Skills and notes from the [beomap lab](https://www.youtube.com/@beomaplab) channel: one software engineer learning
-animation styles with AI, measuring what works, and sharing the method.
+Skills, scripts and notes from the [beomap lab](https://www.youtube.com/@beomaplab) channel: one software engineer
+trying things with AI video, animation and code, measuring what works, and sharing the method. New experiments land
+here as they happen.
 
 ## Skills
 
