@@ -1,6 +1,6 @@
 ---
 name: blender-camera-to-ai-video
-description: Use when you want an AI video model (HappyWan, Seedance 2.5, MAGI-2, MiniMax H3 or similar) to follow a camera move you planned in Blender — building the previs camera by script, preparing the look stills and character sheets, writing a reference manifest where every reference has one job and one "never", writing a second-by-second prompt, picking the model, or fixing a take that copied the blocky previs look, ignored the pictures or broke at the joins.
+description: Use when you want an AI video model (HappyWan, Seedance 2.5, MAGI-2, MiniMax H3 or similar) to follow a camera move you planned in Blender: building the previs camera by script, preparing the look stills and character sheets, writing a reference manifest where every reference has one job and one "never", writing a second-by-second prompt, picking the model, or fixing a take that copied the blocky previs look, ignored the pictures or broke at the joins.
 ---
 
 # Blender camera to AI video
@@ -17,7 +17,7 @@ The recipe that worked, in three parts:
    timing, never the look; the sheets give face and gear, never their white backgrounds.
 3. **Write one long prompt, second by second, like a shot list.**
 
-The making-of video: TODO_VIDEO_URL
+The making-of video: https://youtu.be/kSl93K2fS8A
 
 ## The three rules
 1. **A video reference gives the camera, and it beats every picture you add.** (Learned from MAGI-2.)
@@ -146,8 +146,9 @@ Running H3 on Colab is covered in [`../h3-colab/SKILL.md`](../h3-colab/SKILL.md)
 ## Files
 - [`prompts/happywan-dreamina-20s.md`](prompts/happywan-dreamina-20s.md): the winning prompt, with refs and settings
 - [`prompts/seedance-2.5-dreamina-20s.md`](prompts/seedance-2.5-dreamina-20s.md): the same prompt, Seedance settings
-- [`prompts/magi-2-higgsfield.md`](prompts/magi-2-higgsfield.md): both MAGI-2 prompts and CLI commands
+- [`prompts/magi-2-higgsfield.md`](prompts/magi-2-higgsfield.md): all three MAGI-2 prompts and CLI commands
 - [`references.md`](references.md): all 15 references, each with its job, its never clause and a preview
+- [`prompts/minimax-h3-chained.md`](prompts/minimax-h3-chained.md): the 4 chained H3 clip prompts, refs, seeds and settings
 - [`blender/build_oner20.py`](blender/build_oner20.py): the previs scene and camera (Blender 5.2, runs headless)
 - [`blender/camera.md`](blender/camera.md): the camera keys and measured numbers
 - [`dreamina-steps.md`](dreamina-steps.md): the Dreamina click path and settings

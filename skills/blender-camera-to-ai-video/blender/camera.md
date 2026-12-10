@@ -3,6 +3,17 @@
 Everything here comes from [`build_oner20.py`](build_oner20.py) and its own log. Nobody set a keyframe by hand:
 Claude Code wrote the script, and Blender bakes every frame from it.
 
+## Run it
+Tested with Blender 5.2 (Eevee); older versions are untested. Without `--render` the script only builds the scene
+and prints its checks; it writes no frames.
+
+```bash
+blender -b --factory-startup --python build_oner20.py -- --render 1280x720
+ffmpeg -framerate 24 -i frames/%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -preset medium \
+       -movflags +faststart oner_ref_20s.mp4
+```
+`oner_ref_20s.mp4` is the file name the prompts refer to.
+
 ## Clip
 - 20.0 s at 24 fps = 480 frames, rendered at 1280x720 (pass `1280x720`; the default is 960x540), Eevee.
 - The clip given to the models is the **clean** render: no captions, no labels. Captioned versions are for human

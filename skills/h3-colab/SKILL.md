@@ -1,6 +1,6 @@
 ---
 name: h3-colab
-description: Use when generating video clips with MiniMax-H3 (open weights) in ComfyUI on a Google Colab GPU from your own machine — setting up the Colab session, models and tunnel, writing an H3 Ref2VA / I2VA prompt, choosing size, length and seed, queuing several clips, or keeping Colab compute costs under control.
+description: Use when generating video clips with MiniMax-H3 (open weights) in ComfyUI on a Google Colab GPU from your own machine: setting up the Colab session, models and tunnel, writing an H3 Ref2VA / I2VA prompt, choosing size, length and seed, queuing several clips, or keeping Colab compute costs under control.
 ---
 
 # MiniMax-H3 on Colab (ComfyUI, driven from your machine)
@@ -42,7 +42,7 @@ then **`down`**. Check with `status` (= `colab sessions`) that nothing of yours 
 ## Size, length, steps
 - Length must be **17k+5 frames at 24 fps**: the script rounds `seconds` up to the next valid length (5 s → 124 frames, 5.5 s → 141, 6 s → 158).
 - Draft at **480×864** (vertical) or 864×480. 480p softens distant faces: pick a take, then re-render it at
-  **768×1344 with the same seed** (≈ 10–12 min on an L4).
+  **768×1344 with the same seed** (≈ 10-12 min on an L4).
 - Turbo LoRA, 8 steps, `res_multistep` + `simple`: in our tests as good as 20 base steps, and it follows the prompt
   better. The script always uses it.
 - On an A100 (≥ 39 GB) `setup.sh` loads the non-pruned DiT (better detail); on an L4 the pruned one.
@@ -51,7 +51,7 @@ then **`down`**. Check with `status` (= `colab sessions`) that nothing of yours 
 |---|---|
 | 480p, 5 s, turbo 8 steps | ~3 min |
 | 480p, 6.6 s, turbo | ~4 min |
-| 768×1344, 5–6 s, turbo | ~10–12 min |
+| 768×1344, 5-6 s, turbo | ~10-12 min |
 
 L4 ≈ 2.3 compute units/hour; 20 clips at 480p ≈ 1 hour of GPU.
 
@@ -67,7 +67,7 @@ Ref2VA prompts have six sections in this order: `subject_definitions`, `summary`
 `detailed_description`, `overall_soundscape`, `non_diegetic_music`. Pictures are cited as `<Picture N>` in the order of
 `refs`. What mattered most in our tests:
 
-- **Detail wins.** A 350–500-word `detailed_description` (per shot: composition, who is where, light, the action beat
+- **Detail wins.** A 350-500-word `detailed_description` (per shot: composition, who is where, light, the action beat
   by beat, the camera, the sound) followed action and camera far better than a short one, same seed.
 - **Every picture gets a label and a line.** One `subject_definitions` line per character/place, with a fixed identity
   description pasted identically into every clip. Retention: characters `fully_preserved`, places

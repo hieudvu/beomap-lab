@@ -1,7 +1,8 @@
 # MAGI-2 on Higgsfield: the previs as a video reference
 
-Two MAGI-2 runs with a video reference. Both followed the previs camera closely, and both kept the previs look
-(cone trees, flat snow) and ignored the pictures. They are here so you can see what was tried, and so you can tell
+Three MAGI-2 runs. Runs 1 and 2 had the previs as a video reference: both followed the previs camera closely, and
+both kept the previs look (cone trees, flat snow) and ignored the pictures. Run 3, an earlier test with pictures only
+and no previs, painted beautifully but had no planned camera to follow. They are here so you can see what was tried, and so you can tell
 the author if you know how to make MAGI-2 keep a video reference's camera AND use the image references.
 
 ## Run 1: 20 s
@@ -106,4 +107,62 @@ BEATS:
 Ends on: Juno skiing toward screen-right in a three-quarter front view, balanced, goggles down.
 
 AUDIO: ambient sound only, no music: wind, ski hiss, the whoosh, the landing thump.
+```
+
+## Run 3: 30 s, pictures only, no previs (an earlier test)
+
+| | |
+|---|---|
+| Model | MAGI-2 |
+| Platform | Higgsfield (`higgsfield` CLI) |
+| Resolution / aspect | 16:9 |
+| Duration | 30 s, 11 timed shots joined by hard cuts |
+| References, in order | Image 1 = `image1_juno_turnaround.png`; Image 2 = `image2_juno_face.png`; Image 3 = `image3_summit_style.png`; Image 4 = `image4_air_pose.png`; Image 5 = `image5_hut.png`. No video reference |
+| Cost | 75 credits (inferred from the balance: 2.5 credits/s x 30 s) |
+
+```bash
+higgsfield generate create magi_2 --prompt "$(cat prompt_magi2_30s.txt)" --duration 30 \
+  --image-references image1_juno_turnaround.png --image-references image2_juno_face.png \
+  --image-references image3_summit_style.png --image-references image4_air_pose.png \
+  --image-references image5_hut.png --wait --json
+```
+
+### Prompt (exact)
+
+```text
+FORMAT: one 30-second 16:9 film in 11 timed shots joined by hard cuts, one continuous downhill ski run by one skier on one mountain on one bright bluebird day. Real-time speed in every shot except shot 7, which is the only slow-motion shot.
+
+REFERENCES (each has one job):
+Image 1 = Juno's full-length identity, outfit and gear, placed naturally in the snowy mountain scene in every shot.
+Image 2 = Juno's face for the close-ups in shots 1 and 11: angular face, strong dark eyebrows, a small pale scar through her LEFT eyebrow, uneven freckles across wind-reddened cheeks and nose, warm brown eyes, a slightly crooked grin.
+Image 3 = the summit peak and far ranges in shots 1 and 2, and the painterly art style and colours of the whole film. Her goggles follow the LOCKS; in shot 2 she is one sixth of the frame height.
+Image 4 = shot 7 only: Juno's mid-air pose and the side camera angle at the end of the arc. The rock in this film is a low snow-capped step as tall as Juno, seen in shots 6 to 8 only.
+Image 5 = the place in shots 10 and 11: the small wooden hut with its red-orange flag, the pines and the snowy hill. Framing, pose and snow come from the shot text.
+
+ART STYLE: painterly stylised 3D like a hand-painted animated feature film: angular sculpted forms built from clear flat planes, stepped matte shading in 2-3 values with visible big brush strokes on faces, fabric, rock and snow, matte surfaces, a subtle canvas grain, no outlines. Crisp bluebird day: snow bright white in the sun and cool lavender-blue in the shade, deep clear ultramarine sky, warm brown-grey rock, deep green pines; her burnt-orange jacket is the most saturated warm colour in every frame. One high midday sun, always out of frame; short crisp shadows on the snow that agree within each shot. The image stays crisp, clean and evenly exposed in every shot.
+
+CHARACTER (same in every shot): JUNO, a 28-year-old woman, a professional freeskier, matching Image 1, athletic build, warm light-brown complexion. One thick dark-brown braid with a few flyaway hairs hanging over her LEFT shoulder only. Matte white helmet with small scuffs; gold mirrored goggles reflecting the blue sky, on a worn cream band. Burnt-orange puffy jacket, creased and slightly faded, cream zipper, hood down behind a high collar, a small stitched patch on the right sleeve. Cream ski salopettes with dark shoulder braces, a little baggy. Chocolate-brown worn leather gloves. Red twin-tip skis with cream stripes and scratched edges, each fixed to its boot by a binding at the middle of the ski; one dark grey pole in each hand.
+
+LOCKS:
+- Goggles: up on the helmet at the start of shot 1; she pulls them down in shot 1; they stay down over her eyes from shot 2 to the start of shot 11; she pushes them up once in shot 11.
+- She holds one pole in each gloved hand in every shot.
+- Every shot from 2 to 10 is a full-length wide shot, skis to helmet; the only close-ups are shots 1 and 11.
+- Every jump is low, true to scale, and lands cleanly on both skis with bent knees, powder puffing out sideways.
+- Kicked-up snow always flies sideways or behind her, away from the camera; the lens stays clean and dry.
+- Only one skier in the whole film. No other people, no lifts, no buildings except the one small wooden hut at the end. No text, logos or numbers anywhere.
+
+SHOTS:
+[0-4.6s] Shot 1. Close-up of Juno's face from the front matching Image 2, 70 mm, a steady gentle push-in, the summit's white peaks and deep blue sky soft behind her. Gold goggles pushed up on her helmet, she looks down past the lens, focused; then her right gloved hand pulls the goggles down over her eyes in one quick move and she grins her crooked grin. Sound: wind and a fast heartbeat, then the click of the goggles.
+[4.6-6.7s] Shot 2. Static low-angle wide shot from below the sharp snowy summit peak from Image 3, 35 mm, locked camera. Juno from Image 1, gold goggles down, stands far off on the peak against the deep blue sky, a thin plume of snow blowing off it. She pushes off with both poles and skis smoothly over the right-hand snow crest out of sight. Sound: a crunch of pole plants, then the hiss of skis tipping over the edge.
+[6.7-9.2s] Shot 3. High-angle drone shot looking steeply down the open snow face, angle locked, tracking with her fast. Juno carves two quick sharp turns, left then right, each under one second; her red skis cut a clean S-shaped trench in the fresh snow behind her and fans of powder fly sideways. Snowy pine tops slide past the frame edges.
+[9.2-11.7s] Shot 4. Low wide side tracking shot, 28 mm, racing beside her from left to right at very fast speed as dark pine trunks whip past the foreground. Juno skis out of the pines in a low tuck onto a smooth kicker of packed white snow at the forest edge and springs cleanly off its white snowy lip into the deep blue sky, still rising, moving left to right, at the cut.
+[11.7-13.8s] Shot 5. Static low three-quarter side shot from beside the landing slope, 24 mm, wide full-length framing. Already airborne on the first frame, Juno arcs left to right across the deep blue sky in a compact mid-air tuck, skis parallel, one pole in each hand, then lands cleanly on both skis below the snowy kicker, absorbing the landing with bent knees as powder snow puffs sideways away from the lens, and rides out to the right.
+[13.8-15.9s] Shot 6. Low tracking shot, 24 mm; the camera pulls back fast ahead of her across a flat snow bench: snowy pines on the right, a wide sunlit snow bowl with distant snowy peaks on the left. Juno, full-length in frame, skis straight toward the camera onto the clean snow lip above a low snow-capped rock step as tall as she is, and pops cleanly off the lip into the air.
+[15.9-19.6s] Shot 7. Slow motion, the only slow-motion shot, matching Image 4. Arc shot with large amplitude at slow speed: the camera circles from in front of her around to her right side and slightly below her, keeping her centred, skis to helmet. Behind her the background sweeps from the low snow-capped rock step and the sunlit snowy bench, across distant sunlit snow peaks and deep blue sky at her side, to deep ultramarine sky above her as the angle dips low. Juno floats calmly in mid-air just past the rock step, skis parallel, both arms out with a pole in each hand, her braid lifting, tiny sunlit ice crystals drifting around her. Her skis slowly reach down toward the snow two metres below her skis. Sound: a low airy hush with tinkling ice crystals and a slow heartbeat.
+[19.6-21.7s] Shot 8. Real speed again. Static wide low shot on the snow slope just below the rock step, looking back up at it: the low snow-capped rock step, as tall as Juno, sits in the lower middle against open snowy slopes and deep blue sky. Juno, two metres above the snow just past the step, lands cleanly on both skis in deep powder eight metres from the lens as powder snow puffs sideways away from the camera and quickly clears; she bends her knees and rides forward out of the landing toward the camera.
+[21.7-24.6s] Shot 9. Drone tracking shot flying level beside a smooth snow ridge lined with snowy pines, from the side and slightly above, moving right with her at full speed in wide full-length framing. Juno hops off one low round snow pillow and lands on bent knees with a puff of powder to the side, and skis straight down onto the flat run-out ahead, toward the small wooden hut.
+[24.6-27.6s] Shot 10. Ground-level wide shot on the flat run-out, locked and motionless, real speed, full-length framing. The small wooden hut with its red-orange flag from Image 5 stands at the left. Juno rides in fast from the left background toward the right foreground and snaps into an instant hockey stop at frame centre, six metres from the lens: both red skis turned sideways and edged firmly, and a crisp wave of powder snow flies toward the right edge of the frame and settles within a second. Completely still, she rises from her low stance and stands tall, planting both poles. Sound: one short, loud scrape, powder spattering down.
+[27.6-30s] Shot 11. Real speed. Close-up of Juno's face matching Image 2, 70 mm, a gentle steady push-in; the snowy pines and the wooden hut's roofline from Image 5 sit softly out of focus behind her under the deep blue sky. Starting with her gold goggles down, her right gloved hand pushes them up onto her helmet in one quick move and drops out of frame; she laughs happily, snow dust on her face, and holds a crooked grin at the camera for the final half second.
+
+AUDIO: ambient sound effects only, no music, no voice-over, no words: wind, ski hiss, powder impacts, laughter as written in each shot.
 ```

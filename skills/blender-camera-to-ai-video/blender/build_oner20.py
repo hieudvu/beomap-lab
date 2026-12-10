@@ -22,7 +22,7 @@ Run (tested with Blender 5.2, Eevee):
   blender -b --factory-startup --python build_oner20.py -- [--stills 1,5,...] [--render] [--prod] [1280x720]
 Writes oner20.blend, beats.json, tags.json and frames/NNNN.png next to this file. Then encode the clean clip:
   ffmpeg -framerate 24 -i frames/%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -preset medium \
-         -movflags +faststart oner20_clean.mp4
+         -movflags +faststart oner_ref_20s.mp4
 """
 import json
 import math

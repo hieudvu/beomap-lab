@@ -15,7 +15,7 @@ token plus the same reference image into every clip of that person.
 
 | # | Shot | Use when | Camera | Prompt template (+ STYLE) |
 |---|---|---|---|---|
-| 1 | Hook CU, held | first 3–4 s | hold → fast push-in → hold | `Close-up, eye level, [CHARACTER] mid-action [verb], face fills frame, [emotion], [light], camera holds 1 s, then a fast push-in toward the face, then holds, 5 s.` |
+| 1 | Hook CU, held | first 3-4 s | hold → fast push-in → hold | `Close-up, eye level, [CHARACTER] mid-action [verb], face fills frame, [emotion], [light], camera holds 1 s, then a fast push-in toward the face, then holds, 5 s.` |
 | 2 | Hook ECU object | the object is the stake | hold | `Extreme close-up of [blade/bottle/coin] in [hand], glint of light, shallow focus, camera holds, 4 s.` |
 | 3 | Reveal pull-out | scale, place, consequence; endings | pull-out | `Camera starts close on [subject], slowly pulls back and rises to reveal [wide scene], [time of day], 6 s.` Keep it modest: a big pull-out makes the model invent everything outside the keyframe. Safer: start the keyframe wide and zoom out from a crop of it. |
 | 4 | Establishing WS | who/where, once | hold | `Wide shot of [place] at [time of day], small figures, simple composition, camera holds, 5 s.` |
@@ -27,7 +27,7 @@ token plus the same reference image into every clip of that person.
 | 10 | Top-down surround | trapped / surrounded | hold | `Top-down overhead shot of [CHARACTER] in the centre of a circle of [crowd], radial composition, camera holds, 5 s.` |
 | 11 | OTS foreground | threat or dialogue | hold (rack focus optional) | `Over-the-shoulder, foreground [hand with gun / back of head] out of focus, [CHARACTER] in focus behind, camera holds, 5 s.` |
 | 12 | Reaction ECU | right after the twist | hold | `Extreme close-up of [CHARACTER] eyes and mouth in shock, flat background colour, hold, tiny tremble, camera holds, 3 s.` |
-| 13 | Time-passes vignette | montage / "Day N" | hold | `Same location as before, [light change: dusk to night / season change], [CHARACTER] doing [repeated action], camera holds, 4 s.` Make 2–3, cut 2 s each. |
+| 13 | Time-passes vignette | montage / "Day N" | hold | `Same location as before, [light change: dusk to night / season change], [CHARACTER] doing [repeated action], camera holds, 4 s.` Make 2-3, cut 2 s each. |
 | 14 | Number-as-prop | money, counts, dates | hold | `Close-up of [blackboard/price tag/ledger] showing "[N]", [hand pointing], camera holds, 4 s.` Model text is unreliable: add the digits in the edit if they come out wrong. |
 | 15 | Payoff backlit hero | resolution | hold → push-in → hold | `Low angle, [CHARACTER] silhouetted against a huge warm sun, light shafts, calm, camera holds, then a short fast push-in, then holds, 6 s.` |
 | 16 | Vast-hall ending | final line, loneliness | hold | `Extreme wide, one-point perspective, long symmetric hall, tiny [CHARACTER] walking away from camera, camera holds, 6 s.` |
